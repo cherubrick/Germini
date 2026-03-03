@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Franklin:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Libre Franklin", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f8f8f8] text-[#121212] font-sans;
+  }
+}
+
+.crossword-grid {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  border: 2px solid #000;
+  background-color: #000;
+  gap: 2px;
+}
+
+.cell {
+  @apply relative bg-white flex items-center justify-center select-none cursor-pointer;
+  transition: background-color 0.1s ease;
+}
+
+.cell-black {
+  @apply bg-[#121212];
+}
+
+.cell-selected {
+  @apply bg-[#ffda00]!;
+}
+
+.cell-highlighted {
+  @apply bg-[#a7d8ff];
+}
+
+.cell-number {
+  @apply absolute top-0.5 left-0.5 text-[10px] font-bold leading-none;
+}
+
+.cell-input {
+  @apply text-2xl font-bold uppercase w-full h-full flex items-center justify-center pt-1;
+}
+
+.clue-item-active {
+  @apply bg-[#f2f9ff] border-l-4 border-[#4d90fe]!;
+}
+
+/* NYT Mini specific styles */
+.nyt-button {
+  @apply px-4 py-2 rounded-full font-bold text-sm transition-all active:scale-95;
+}
+
+.nyt-button-primary {
+  @apply bg-black text-white hover:bg-zinc-800;
+}
+
+.nyt-button-secondary {
+  @apply border border-zinc-300 hover:bg-zinc-100;
+}
